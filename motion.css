@@ -1,0 +1,75 @@
+.overture,.cursor-glow{display:none;pointer-events:none}
+#outtake{
+  color:var(--ink);background:#fffefa;border:0;border-radius:8px;
+  width:min(86vw,51svh,510px);max-width:92vw;overflow:visible;
+  padding:clamp(7px,1.4vmin,13px);box-shadow:0 12px 68px #19130d4d;
+}
+#outtake::backdrop{background:#211c16a6;backdrop-filter:blur(10px)}
+#outtake .dismiss{
+  position:absolute;right:-12px;top:-12px;width:42px;height:42px;border-radius:50%;
+  font:24px/1 Arial;color:#fff;background:var(--ink);box-shadow:0 2px 6px #0002;
+}
+#outtake img{width:100%;height:auto;border-radius:3px;cursor:zoom-out}
+#outtake figcaption{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;
+  padding:12px 4px 3px;font:italic 500 clamp(20px,3.8vmin,34px)/1.2 var(--serif);letter-spacing:-.04em;
+}
+#outtake small{color:var(--hot);font:600 12px/1 Inter,sans-serif;letter-spacing:0;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+  #outtake[open]{animation:develop .62s cubic-bezier(.18,.83,.26,1.13) both}
+  #outtake[open]::backdrop{animation:dimmer .32s ease-out both}
+  @keyframes develop{
+    from{opacity:0;transform:translateY(38px) rotate(-9deg) scale(.73)}
+    to{opacity:1;transform:rotate(2deg)}
+  }
+  @keyframes dimmer{from{opacity:0}to{opacity:1}}
+
+  .overture{
+    position:fixed;inset:0;z-index:20;display:grid;place-items:center;
+    background:radial-gradient(ellipse at 50% 49%,#ffebdc,transparent 58%),var(--paper);
+    animation:unveil 1.16s cubic-bezier(.65,0,.2,1) both;
+  }
+  .overture svg{width:clamp(176px,21vw,290px);animation:vanish .38s .49s ease-in both}
+  .overture path{transform-origin:50% 50%;animation:spark .73s var(--glide) both}
+  .overture ellipse{stroke-dasharray:1;opacity:.5;animation:draw-loop .62s var(--glide) both}
+  .overture ellipse:nth-child(2){animation-delay:35ms}
+  .overture ellipse:nth-child(3){animation-delay:70ms}
+  .overture ellipse:nth-child(4){animation-delay:105ms}
+  .overture ellipse:nth-child(5){animation-delay:140ms}
+  @keyframes spark{from{transform:rotate(-125deg) scale(.25);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+  @keyframes draw-loop{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes vanish{to{opacity:0;transform:scale(.88) translateY(-9px)}}
+  @keyframes unveil{
+    0%,45%{clip-path:inset(0 0 0 round 0);opacity:1}
+    98%,100%{clip-path:inset(0 0 100% round 0 0 50% 50%);opacity:0}
+  }
+  .opening .intro{animation:signature-in .57s .55s var(--glide) backwards}
+  .opening .print:is(.back,.middle,.front){animation:deal .59s .55s var(--glide) backwards}
+  @keyframes signature-in{from{transform:translateY(15px);opacity:0}}
+  @keyframes deal{from{transform:translateY(12%) rotate(-3deg) scale(.93)}}
+
+  html[data-direction]{--enter:18px;--exit:-12px}
+  html[data-direction="back"]{--enter:-18px;--exit:12px}
+  html[data-direction]::view-transition{background:var(--paper)}
+  html[data-direction]::view-transition-old(root){
+    animation:leave-page .25s cubic-bezier(.36,0,.4,1) both;
+  }
+  html[data-direction]::view-transition-new(root){
+    animation:enter-page .43s .13s cubic-bezier(.22,.72,.22,1) both;
+  }
+  @keyframes leave-page{to{opacity:0;transform:translateY(var(--exit))}}
+  @keyframes enter-page{from{opacity:0;transform:translateY(var(--enter))}}
+  html[data-direction="back"]::view-transition-old(project-cover),
+  html[data-direction="forward"]::view-transition-new(project-cover){object-fit:contain}
+  ::view-transition-old(project-cover){animation:dissolve .25s .1s ease-out both}
+  ::view-transition-new(project-cover){animation:dimmer .32s .09s ease-in-out both}
+  @keyframes dissolve{to{opacity:0}}
+}
+@media(any-pointer:fine) and (prefers-reduced-motion:no-preference){
+  .cursor-glow{
+    position:fixed;top:0;left:0;z-index:6;display:block;width:clamp(270px,28vw,440px);
+    aspect-ratio:1;border-radius:50%;opacity:0;transition:opacity .32s ease;
+    background:radial-gradient(closest-side,#ff742921 0%,#ff783917 26%,#ff843509 62%,transparent);
+  }
+  .cursor-glow.visible{opacity:1}
+}

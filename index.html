@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Арсен Урдуханов — UX/UI-дизайнер. Избранные интерфейсы сайтов и мобильных приложений.">
+  <title>Арсен Урдуханов — UX/UI-дизайнер</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="demos.css">
+  <link rel="stylesheet" href="motion.css">
+  <script defer src="projects.js"></script>
+  <script defer src="golden.js"></script>
+  <script defer src="demos.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="motion.js"></script>
+</head>
+<body class="opening">
+  <div class="overture" aria-hidden="true">
+    <svg viewBox="0 0 280 164" fill="none">
+      <g stroke="currentColor" stroke-width=".8">
+        <ellipse cx="140" cy="82" rx="131" ry="49" pathLength="1" transform="rotate(-13 140 82)"/>
+        <ellipse cx="140" cy="82" rx="120" ry="50" pathLength="1" transform="rotate(-7 140 82)"/>
+        <ellipse cx="140" cy="82" rx="109" ry="51" pathLength="1"/>
+        <ellipse cx="140" cy="82" rx="98" ry="52" pathLength="1" transform="rotate(8 140 82)"/>
+        <ellipse cx="140" cy="82" rx="87" ry="53" pathLength="1" transform="rotate(16 140 82)"/>
+      </g>
+      <path d="M140 57v50M115 82h50M122 64l36 36m0-36-36 36" stroke="var(--hot)" stroke-width="8"/>
+    </svg>
+  </div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <a class="skip" href="#main" id="skip">К содержанию</a>
+  <header class="mast wrap">
+    <a class="brand" id="brand" href="#home"><span class="mark" aria-hidden="true">✳</span><strong id="brand-name">Арсен Урдуханов</strong></a>
+    <nav id="nav"></nav>
+    <button id="lang" type="button" aria-label="Switch to English"><span>RU</span> / EN</button>
+    <a class="talk" id="talk" href="#contact">Связаться ↗</a>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="wrap foot"><span id="credit"></span><a id="top" href="#home"></a></footer>
+  <dialog id="viewer">
+    <div class="viewer-tools">
+      <span id="view-count"></span>
+      <button id="zoom" type="button" aria-pressed="false">+</button>
+      <button id="close-view" type="button" autofocus>×</button>
+    </div>
+    <div class="viewer-scroll">
+      <img id="viewer-preview" alt="" hidden>
+      <img id="large" alt="">
+    </div>
+    <div class="viewer-bottom">
+      <button id="prev" type="button">←</button>
+      <span id="view-caption" aria-live="polite"></span>
+      <button id="next" type="button">→</button>
+    </div>
+  </dialog>
+  <dialog id="outtake" aria-labelledby="outtake-title">
+    <button type="button" class="dismiss" autofocus>×</button>
+    <figure>
+      <img width="1230" height="1278" alt="">
+      <figcaption><span id="outtake-title"></span><small>10 / 10</small></figcaption>
+    </figure>
+  </dialog>
+  <noscript>Включите JavaScript, чтобы посмотреть проекты Арсена Урдуханова. Enable JavaScript to view Arsen Urdukhanov’s portfolio.</noscript>
+</body>
+</html>

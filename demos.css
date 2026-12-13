@@ -1,0 +1,200 @@
+.case-page[data-project="mancars"]{--accent:#425d89}
+.case-page[data-project="investify"]{--accent:#227359}
+.case-page[data-project="pulse"]{--accent:#c21a47}
+.case-page[data-project="thailand"]{--accent:#a45127}
+.demo-lead{
+  grid-template-areas:"heading stage" "controls stage";
+  grid-template-columns:minmax(0, .94fr) minmax(0, 1.06fr);
+  grid-template-rows:auto auto;
+  gap:30px 6%;
+  min-height:clamp(480px,65svh,680px);
+}
+.demo-lead .case-head{grid-area:heading;align-self:end}
+.demo-lead .accent-line{background:var(--accent)}
+.demo-lead .period{color:var(--accent)}
+.demo-lead .case-head p{font-size:clamp(16px,1.3vw,20px);max-width:42ch}
+#demo{display:contents}
+#demo button{-webkit-tap-highlight-color:transparent;transition:background .25s, color .25s, box-shadow .25s}
+.demo-controls{grid-area:controls;align-self:start;min-width:0}
+.demo-stage{
+  grid-area:stage;display:grid;place-items:center;position:relative;
+  isolation:isolate;touch-action:pan-y pinch-zoom;
+}
+.demo-stage .phone{aspect-ratio:780/1610;filter:drop-shadow(0 14px 15px #1c182728)}
+.demo-view{
+  position:absolute;inset:0;pointer-events:none;opacity:0;
+  transform:translateX(4%) scale(.97);
+  transition:opacity .28s,transform .5s var(--glide);
+}
+.demo-view.current{opacity:1;pointer-events:auto;transform:none}
+.demo-view img{width:100%;height:auto;user-select:none;pointer-events:none}
+.target{position:absolute;border-radius:12px;padding:0}
+.target:hover{box-shadow:inset 0 0 0 2px var(--accent)}
+.target.beacon::after{
+  content:"";position:absolute;right:5%;top:5%;width:4cqw;height:4cqw;
+  border:2px solid white;border-radius:100%;background:var(--accent);
+}
+.current .target.beacon::after{animation:glow 2.25s infinite ease-out}
+@keyframes glow{0%,100%{box-shadow:0 0 0 1px #fff8}70%{box-shadow:0 0 0 10px #fff0}}
+.demo-nav,.device-picks,.countries{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.demo-nav button,.device-picks button,.countries button,.asset-switch button{
+  padding:10px clamp(8px,1vw,16px);border-radius:24px;
+  font-size:clamp(14px,1vw,16px);letter-spacing:-.03em;font-weight:550;
+}
+#demo button[data-page]:not(.target):hover{background:#ffffff9c}
+#demo button[data-page][aria-pressed=true]:not(.target){color:white;background:var(--accent)}
+.demo-note{font-size:15px;letter-spacing:-.02em;color:#54524c;min-height:3em;margin-top:16px}
+.mockups{margin-top:54px;border-top:1px solid var(--line);padding-top:40px}
+.mockup-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+#open-screens{margin:0;padding:10px 0 6px;gap:10px;font-size:15px;letter-spacing:-.025em}
+#open-screens:hover .arrow{transform:translate(2px,-2px)}
+.studies figure{min-width:0}
+
+/* ManCars */
+[data-project="mancars"] .demo-lead{grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr)}
+.car-stage{height:clamp(460px,62svh,630px)}
+.car-stage::before{
+  content:"";position:absolute;inset:5% -1%;z-index:-1;
+  background:radial-gradient(closest-side,#82a0ce9e,transparent);
+}
+.car-stage::after{
+  content:"";position:absolute;inset:20% 9%;z-index:-1;transform:skew(-13deg);
+  background:repeating-linear-gradient(90deg,transparent 0 5.5%,#42649928 5.5% 5.7%);
+  mask-image:radial-gradient(ellipse,#000 38%, transparent 76%);
+}
+.car-stage .demo-view{display:flex;align-items:center;justify-content:center;transform:translateY(12px) scale(.93)}
+.car-stage .current{transform:none}
+.car-stage [data-view="phone"]{height:100%;width:auto;aspect-ratio:782/1610;margin:auto}
+.car-rate{left:31%;width:38%;top:89%;height:7%}
+.car-stage img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 15px #11192f21)}
+.rental{
+  display:grid;grid-template-columns:1fr auto;align-items:center;
+  border-top:1px solid #25252229;margin-top:24px;padding-top:22px;gap:8px;
+}
+.rental label,.rental output,.rental p{font-weight:550;letter-spacing:-.03em}
+.rental output{font-variant-numeric:tabular-nums;color:var(--accent)}
+.rental input{grid-column:1/-1;width:100%;margin:0 0 8px;cursor:pointer;height:34px;accent-color:var(--accent)}
+.rental input::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--accent) var(--value),#25252224 var(--value));height:5px;border-radius:4px}
+.rental input::-webkit-slider-thumb{margin-top:-5px}
+.rental small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+.rental strong{font-size:clamp(28px,2.7vw,44px);font-weight:560;letter-spacing:-.06em}
+
+/* Pulse */
+[data-project="pulse"] .demo-stage::before,
+[data-project="investify"] .demo-stage::before{
+  width:min(80%,58svh,560px);
+  content:"";position:absolute;width:min(95%,58svh,560px);aspect-ratio:1;z-index:-1;
+}
+[data-project="pulse"] .demo-stage::before{
+  border-radius:50%;
+  background:repeating-radial-gradient(circle,#39091424 0 1px,transparent 1px 5px),
+    conic-gradient(from 25deg,#f32561,#ff9aac 13%,#d4053e 22%,#900a33 43%,#ff7b99 63%,#d81746 72%,#fc3563);
+}
+[data-project="pulse"] .playing .demo-stage::before{animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mix,.asset-switch{
+  display:flex;gap:20px;align-items:center;
+  border-block:1px solid #25252229;padding:20px 0;margin-bottom:24px;
+}
+.track-toggle{
+  display:grid;place-items:center;width:54px;aspect-ratio:1;flex-shrink:0;
+  border-radius:50%;background:var(--accent);padding:0;
+}
+.track-toggle::after{content:'';width:30%;height:34%;background:white;clip-path:polygon(5% 0,100% 50%,5% 100%)}
+.playing .track-toggle::after{clip-path:polygon(0 0,32% 0,32% 100%,68% 100%,68% 0,100% 0,100% 100%,0 100%)}
+.wave-track{position:relative;flex:1}
+.wave-label{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.wave-label b{font-weight:560}
+.wave-bars{display:flex;gap:3px;align-items:center;margin-top:9px;height:40px}
+.wave-bars i{flex:1;background:#25252242;border-radius:3px}
+.wave-bars .heard{background:var(--accent)}
+.wave-track input{position:absolute;bottom:0;left:0;width:100%;margin:0;height:40px;cursor:pointer;opacity:0}
+.wave-track:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.track-seek{
+  position:absolute;top:62.6%;left:12%;width:76%;height:6%;
+  display:grid;grid-template-columns:1fr auto;align-items:center;
+  color:#fff;background:#0e0e0e;font-size:3.4cqw;font-variant-numeric:tabular-nums;
+}
+.track-seek input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--accent);cursor:pointer;height:5cqw}
+.on-phone{width:14.5%;position:absolute;left:42.9%;top:69.7%}
+.track-skip{position:absolute;width:15%;height:8%;top:69.2%}
+.rewind{left:22%}
+.forward{right:22%}
+
+/* Investify */
+[data-project="investify"] .demo-stage::before{
+  border-radius:38% 62% 56% 44% / 63% 45% 55% 37%;
+  background:linear-gradient(140deg,#b3ddc8,#508e77 60%,#203f36);
+  transform:rotate(-18deg);transition:transform .65s var(--glide);
+}
+[data-project="investify"] .demo-stage[data-current="week"]::before{transform:rotate(35deg)}
+[data-project="investify"] .demo-stage::after{
+  content:"";width:min(94%,56svh,540px);aspect-ratio:1.75;position:absolute;z-index:-1;
+  border:1px solid #21563d70;border-radius:60%;transform:rotate(-28deg);
+}
+.asset-switch{justify-content:space-between;gap:4px}
+.asset-switch b{font-weight:570;font-size:clamp(23px,2vw,32px);letter-spacing:-.05em}
+.asset-switch span{color:var(--muted);margin-left:4px;font-size:14px}
+.asset-switch div+div{padding:3px;border-radius:28px;background:#ffffff72;border:1px solid #28251c26}
+.hide-balance{position:absolute;top:25%;left:59%;width:13%;height:8%;border-radius:50%}
+.balance-mask{display:none;position:absolute;background:#22212a;color:white;top:26%;left:9%;width:52%;height:6%;font-size:8cqw;letter-spacing:1cqw}
+.masked .balance-mask{display:block}
+
+/* Travel guide */
+[data-project="thailand"] .demo-lead{grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr)}
+[data-project="thailand"] .case-head h1{font-size:clamp(48px,5.7vw,88px)}
+.travel-stage{display:block;min-width:0;width:100%;place-items:normal}
+.travel-browser{border-radius:14px;overflow:hidden;background:#fcfbf8;box-shadow:0 24px 44px -20px #45230c4a,0 0 0 1px #29221512}
+.travel-bar{height:36px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:0 18px;color:#68635b}
+.travel-bar i{width:7px;height:7px;background:#c7c1b6;box-shadow:12px 0 #c7c1b6,24px 0 #c7c1b6;border-radius:50%}
+.travel-bar b{font-size:13px;font-weight:550}
+.travel-scroll{position:relative;width:100%;aspect-ratio:1.46;overflow:auto;scrollbar-width:thin;scrollbar-color:#ad9c84 #f7f4ec}
+.travel-scroll:focus-visible{outline-offset:-3px}
+.travel-scroll .demo-view{inset:0 0 auto;transform:none}
+.travel-scroll .target{border-radius:28px}
+.travel-scroll .target:hover{box-shadow:inset 0 0 0 1px #ffffff90}
+.guide-index{display:grid;margin-top:18px}
+.guide-index button{height:50px;display:flex;gap:16px;align-items:center;padding:0;text-align:left;border-bottom:1px solid #28251c26;font-weight:520;letter-spacing:-.025em}
+.guide-index span{font-size:12px;font-variant-numeric:tabular-nums}
+.guide-index i{margin-left:auto;font-style:normal;font-size:18px}
+.guide-index button[aria-pressed=true],.guide-index button:hover{color:var(--accent)}
+
+@media(max-width:1100px){
+  [data-project="mancars"] .demo-lead,[data-project="thailand"] .demo-lead{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:4%}
+  .device-picks button,.demo-nav button{padding:9px 10px}
+}
+@media(max-width:850px){
+  .wave-bars{gap:2px}
+  .device-picks,.demo-nav{gap:1px}
+  .device-picks button,.demo-nav button{font-size:13px;padding:9px 7px}
+  .travel-scroll{aspect-ratio:1.05}
+}
+@media(max-width:700px){
+  [data-project] .demo-lead{grid-template-areas:"heading" "stage" "controls";grid-template-columns:minmax(0,1fr);gap:22px;min-height:0}
+  .demo-lead .case-head p{max-width:none;font-size:15px}
+  [data-project="thailand"] .case-head h1{font-size:clamp(37px,9.6vw,58px)}
+  .demo-stage .phone{width:clamp(190px,24.5svh,240px)}
+  [data-project="pulse"] .demo-stage::before{width:min(94%,40svh,380px)}
+  [data-project="investify"] .demo-stage::before{width:min(78%,40svh,380px)}
+  [data-project="investify"] .demo-stage::after{width:94%}
+  .car-stage{height:clamp(250px,81vw,420px)}
+  .rental{margin-top:12px;padding-top:15px}
+  .device-picks,.demo-nav{justify-content:space-between}
+  .device-picks button,.demo-nav button{font-size:14px;min-height:42px}
+  .mix,.asset-switch{padding:14px 0;margin-bottom:12px}
+  .mix{gap:14px}
+  .wave-bars,.wave-track input{height:32px}
+  .track-toggle:not(.on-phone){width:46px}
+  .travel-scroll{aspect-ratio:1.22}
+  .guide-index{margin-top:8px}
+  .guide-index button{height:44px}
+  .demo-note{min-height:0;margin-top:10px}
+  .mockups{margin-top:30px;padding-top:26px}
+  .mockup-heading{margin-bottom:18px}
+  #open-screens{font-size:13px;gap:6px}
+}
+@media(max-width:410px){
+  .demo-nav,.device-picks{justify-content:flex-start;gap:2px}
+  .demo-nav button,.device-picks button{font-size:13px;padding-inline:7px}
+  .wave-label{font-size:13px}
+}
