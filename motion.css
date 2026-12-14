@@ -1,5 +1,6 @@
 .overture,.cursor-glow{display:none;pointer-events:none}
 #outtake{
+  --ink:#252522;--hot:#c7441b;color-scheme:light;
   color:var(--ink);background:#fffefa;border:0;border-radius:8px;
   width:min(86vw,51svh,510px);max-width:92vw;overflow:visible;
   padding:clamp(7px,1.4vmin,13px);box-shadow:0 12px 68px #19130d4d;
@@ -26,9 +27,10 @@
 
   .overture{
     position:fixed;inset:0;z-index:20;display:grid;place-items:center;
-    background:radial-gradient(ellipse at 50% 49%,#ffebdc,transparent 58%),var(--paper);
+    background:radial-gradient(ellipse at 50% 49%,var(--intro-glow,#ffebdc),transparent 58%),var(--paper);
     animation:unveil 1.16s cubic-bezier(.65,0,.2,1) both;
   }
+  [data-theme=dark] .overture{--intro-glow:#412a20}
   .overture svg{width:clamp(176px,21vw,290px);animation:vanish .38s .49s ease-in both}
   .overture path{transform-origin:50% 50%;animation:spark .73s var(--glide) both}
   .overture ellipse{stroke-dasharray:1;opacity:.5;animation:draw-loop .62s var(--glide) both}

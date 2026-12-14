@@ -1,11 +1,5 @@
 const $ = selector => document.querySelector(selector);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-function saved(key, fallback) {
-  try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
-}
-function save(key, value) {
-  try { localStorage.setItem(key, value); } catch { /* The site also works in local preview. */ }
-}
 let english = saved('portfolio-language', 'ru') === 'en';
 let layout = saved('portfolio-layout', 'grid') === 'list' ? 'list' : 'grid';
 let deckIndex = 0;
@@ -169,6 +163,14 @@ function setLayout() {
   document.querySelectorAll('[data-layout]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.layout === layout)));
 }
 
+function themeLabel() {
+  const name = document.documentElement.dataset.theme === 'dark'
+    ? tr('Включить светлую тему', 'Switch to light mode')
+    : tr('Включить тёмную тему', 'Switch to dark mode');
+  $('#theme').title = name;
+  $('#theme').setAttribute('aria-label', name);
+}
+
 function render() {
   const hash = location.hash;
   const project = projects.find(p => route(p) === hash);
@@ -184,7 +186,9 @@ function render() {
   document.querySelector('meta[name="description"]').content = activeProject ? loc(activeProject.intro) : tr('Арсен Урдуханов — UX/UI-дизайнер. Избранные интерфейсы сайтов и мобильных приложений.', 'Arsen Urdukhanov — UX/UI designer. Selected website and mobile app interfaces.');
   $('#brand-name').textContent = person();
   $('#nav').innerHTML = `<a href="#work">${tr('Работы','Work')}</a><a href="#about">${tr('Обо мне','About')}</a>`;
-  $('#talk').innerHTML = tr('Связаться','Contact') + ' ' + arrow;
+  $('#talk').innerHTML = '<span class="talk-label">' + tr('Связаться','Contact') + '</span> ' + arrow;
+  $('#talk').setAttribute('aria-label', tr('Связаться','Contact'));
+  themeLabel();
   $('#skip').textContent = tr('К содержанию','Skip to content');
   $('#lang').innerHTML = english ? 'RU <i>/</i> <b>EN</b>' : '<b>RU</b> <i>/</i> EN';
   $('#lang').setAttribute('aria-label', tr('Switch to English','Переключить на русский'));
@@ -372,6 +376,18 @@ function showFrame(index) {
   setZoom(false);
 }
 
+// A palette change should never rebuild the active demo or interrupt playback.
+$('#theme').addEventListener('click', () => {
+  chosenTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  save('portfolio-theme', chosenTheme);
+  setTheme();
+  themeLabel();
+});
+systemTheme.addEventListener('change', () => {
+  if (chosenTheme) return;
+  setTheme();
+  themeLabel();
+});
 $('#lang').addEventListener('click', () => {
   english = !english;
   save('portfolio-language', english ? 'en' : 'ru');

@@ -43,7 +43,7 @@
 }
 #demo button[data-page]:not(.target):hover{background:#ffffff9c}
 #demo button[data-page][aria-pressed=true]:not(.target){color:white;background:var(--accent)}
-.demo-note{font-size:15px;letter-spacing:-.02em;color:#54524c;min-height:3em;margin-top:16px}
+.demo-note{font-size:15px;letter-spacing:-.02em;color:var(--copy);min-height:3em;margin-top:16px}
 .mockups{margin-top:54px;border-top:1px solid var(--line);padding-top:40px}
 .mockup-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
 #open-screens{margin:0;padding:10px 0 6px;gap:10px;font-size:15px;letter-spacing:-.025em}
@@ -74,7 +74,7 @@
 .rental label,.rental output,.rental p{font-weight:550;letter-spacing:-.03em}
 .rental output{font-variant-numeric:tabular-nums;color:var(--accent)}
 .rental input{grid-column:1/-1;width:100%;margin:0 0 8px;cursor:pointer;height:34px;accent-color:var(--accent)}
-.rental input::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--accent) var(--value),#25252224 var(--value));height:5px;border-radius:4px}
+.rental input::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--accent) var(--value),var(--track,#25252224) var(--value));height:5px;border-radius:4px}
 .rental input::-webkit-slider-thumb{margin-top:-5px}
 .rental small{display:block;color:var(--muted);font-size:14px;font-weight:400}
 .rental strong{font-size:clamp(28px,2.7vw,44px);font-weight:560;letter-spacing:-.06em}
@@ -158,6 +158,27 @@
 .guide-index span{font-size:12px;font-variant-numeric:tabular-nums}
 .guide-index i{margin-left:auto;font-style:normal;font-size:18px}
 .guide-index button[aria-pressed=true],.guide-index button:hover{color:var(--accent)}
+
+/* Preserve the artwork inside the devices and adapt the surrounding controls. */
+[data-theme=dark] .case-page[data-project="mancars"]{--accent:#a7c7ff}
+[data-theme=dark] .case-page[data-project="pulse"]{--accent:#ff7495}
+[data-theme=dark] .case-page[data-project="investify"]{--accent:#83dbb6}
+[data-theme=dark] .case-page[data-project="thailand"]{--accent:#ffaf75}
+[data-theme=dark] .demo-controls{--track:#ffffff30}
+[data-theme=dark] #demo button[data-page]:not(.target):hover{background:var(--hover)}
+[data-theme=dark] #demo button[data-page][aria-pressed=true]:not(.target){color:var(--paper);background:var(--accent)}
+[data-theme=dark] :is(.rental,.mix,.asset-switch,.guide-index button,.asset-switch div+div){border-color:var(--line)}
+[data-theme=dark] .asset-switch div+div{background:#ffffff0b}
+[data-theme=dark] .wave-bars i:not(.heard){background:#ffffff40}
+[data-theme=dark] .track-toggle:not(.on-phone)::after{background:var(--paper)}
+[data-theme=dark] [data-project="pulse"] .phone{--accent:#c21a47}
+[data-theme=dark] [data-project="investify"] .phone{--accent:#227359}
+[data-theme=dark] [data-project="investify"] .demo-stage::after{border-color:#97dbba77}
+[data-theme=dark] .travel-browser{background:#343331;box-shadow:0 24px 44px -20px #0005,0 0 0 1px var(--line)}
+[data-theme=dark] .travel-bar{color:var(--ink)}
+.mockups,.demo-note,.rental,.rental output,.rental small,.mix,.asset-switch,.asset-switch div+div,.guide-index button,.travel-browser,.travel-bar{
+  transition:color var(--text-fade),background-color var(--fade),border-color var(--fade)
+}
 
 @media(max-width:1100px){
   [data-project="mancars"] .demo-lead,[data-project="thailand"] .demo-lead{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:4%}
