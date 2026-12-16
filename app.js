@@ -101,7 +101,18 @@ function home() {
     </div></div><div id="cards" class="cards">${projects.map(card).join('')}</div></section>
     <section id="about" class="about wrap"><div class="about-photo"><div class="section-label">${marker}${tr('Обо мне','About me')}</div>${portrait()}</div><div>
       <h2>${tr('От графики к интерфейсам','From graphics to interfaces')}<span class="period">.</span></h2>
-      <p>${tr('В ZetAuto я создавал графику для сайта и соцсетей и дорабатывал интерфейс по обратной связи заказчика. Сейчас проектирую сайты и приложения в Figma. Опыт в программировании помогает продумывать, как макет будет работать в браузере.','At ZetAuto I designed visuals for the website and social channels and refined the interface using client feedback. Today I design websites and apps in Figma. My programming background helps me think through how each layout will work in a browser.')}</p>
+      <p>${tr(
+        'Меня зовут Арсен. Я UX/UI-дизайнер и веб-разработчик из Санкт-Петербурга. Почти полтора года я работал SMM-дизайнером в сети автотехцентров ZetAuto. Делал рекламные баннеры и шаблоны для постов в соцсетях.',
+        'I’m Arsen, a UX/UI designer and web developer based in Saint Petersburg. For nearly a year and a half, I worked as a social media designer at ZetAuto, a local network of auto repair shops. I created banner ads and reusable post templates.'
+      )}</p>
+      <p>${tr(
+        'Для сайта ZetAuto я обновил меню выбора марки автомобиля. Собрал названия и логотипы в сетку карточек, чтобы водителю было проще найти свою марку. В макете страницы филиала я разместил под картой часы работы, контакты и две кнопки — «Записаться на сервис» и «Вызвать эвакуатор».',
+        'I redesigned the menu on ZetAuto’s website to help drivers find their car brand. I used a grid of cards, each pairing a name with its logo. In my mockup for a branch page, I grouped opening hours and contact details below the map, alongside buttons to book a service or call a tow truck.'
+      )}</p>
+      <p>${tr(
+        'Сейчас я проектирую сайты и мобильные приложения в Figma. По образованию я программист, поэтому сам верстаю страницы и проверяю, как они работают на телефоне и компьютере. С заказчиками общаюсь напрямую — от обсуждения задачи до запуска.',
+        'Today I design websites and mobile apps in Figma. My background in programming lets me build the pages myself and test them on phones and desktops. I work directly with clients from our first conversation through launch.'
+      )}</p>
       <div class="tags"><span>Figma</span><span>${tr('Прототипирование','Prototyping')}</span><span>${tr('Адаптивный дизайн','Responsive design')}</span></div>
     </div></section>
     <section class="contact wrap" id="contact"><div class="section-label">${marker}${tr('Контакты','Contact')}</div><div><h2>${tr('Обсудим проект?','Have a project in mind?')}</h2><a class="email" href="mailto:arsenfinland@gmail.com">arsenfinland@gmail.com ${arrow}</a><a class="telegram" href="https://t.me/Spacion">Telegram ${arrow}</a></div></section>`;
