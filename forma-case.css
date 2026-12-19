@@ -1,0 +1,124 @@
+/* The final featured card balances the wide ManCars card at the top. */
+.cards:not(.as-list) [href="#project/forma"] {background:#151719}
+.cards:not(.as-list) [href="#project/forma"] .card-image {background:#151719;aspect-ratio:1800/1280}
+.cards:not(.as-list) [href="#project/forma"] .card-meta::before {background:#cbfa74}
+.cards:not(.as-list) [href="#project/forma"] .case-link {border-color:#cbfa7499;color:#cbfa74}
+.cards:not(.as-list) [href="#project/forma"] h3 {font-size:clamp(48px,5.25vw,82px);letter-spacing:-.06em;line-height:1.04}
+[data-project="forma"] {--accent:#50762a;--lime:#cbfa74}
+[data-theme=dark] [data-project="forma"] {--accent:#cbfa74}
+[data-project="forma"] .demo-lead {
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  min-height:0;gap:26px 5%;padding-block:15px 6px
+}
+[data-project="forma"] .case-head h1 {font-size:clamp(62px,6.65vw,100px);line-height:1.01}
+[data-project="forma"] .case-head p {max-width:39ch}
+[data-project="forma"] .demo-controls {display:flex;align-items:flex-start;flex-direction:column;gap:24px}
+.forma-stage {width:100%;aspect-ratio:1800/1280;isolation:auto}
+.forma-preview {display:block;position:absolute;inset:0;width:100%;height:100%;padding:0;border-radius:16px;overflow:hidden;background:#151719}
+.forma-preview[hidden] {display:none}
+.forma-preview img {width:100%;height:100%;object-fit:cover}
+.forma-cover {cursor:zoom-in}
+.forma-cover img {transition:transform .65s var(--glide)}
+.forma-cover:hover img {transform:scale(1.02)}
+.forma-tabs,.forma-devices {
+  display:flex;align-items:center;padding:4px;gap:2px;
+  border-radius:30px;border:1px solid var(--line);background:var(--hover)
+}
+.forma-tabs button,.forma-devices button {
+  min-height:40px;padding:8px 18px;font-size:15px;letter-spacing:-.02em;
+  font-weight:550;border-radius:24px;line-height:1.2
+}
+.forma-tabs button[aria-pressed=true],.forma-devices button[aria-pressed=true] {
+  background:var(--ink);color:var(--paper)
+}
+.forma-launch {display:inline-flex;align-items:center;justify-content:center;gap:20px;
+  color:#141612;background:var(--lime);padding:13px 22px;min-height:50px;border-radius:32px;
+  font-weight:580;letter-spacing:-.03em;transition:background .25s}
+.forma-launch:hover {background:#dcff99}
+.forma-launch:hover .arrow,.forma-link:hover .arrow {transform:translate(2px,-2px)}
+.forma-compare {--split:50%;container-type:inline-size;isolation:isolate}
+.forma-compare:focus-within {outline:3px solid var(--focus);outline-offset:4px}
+.forma-compare img,.forma-compare input {position:absolute;inset:0;width:100%;height:100%}
+.forma-compare img:nth-child(2) {clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.forma-compare span {position:absolute;left:4%;top:5%;border-radius:40px;padding:8px 17px;
+  color:white;background:#08090bc9;backdrop-filter:blur(8px);font-size:clamp(12px,2.4cqw,16px)}
+.forma-compare span+span {left:auto;right:4%}
+.forma-compare i {position:absolute;left:var(--split);top:0;bottom:0;background:white;width:2px;transform:translateX(-1px)}
+.forma-compare svg {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(42px,8cqw,60px);aspect-ratio:1;
+  background:var(--lime);padding:clamp(9px,2cqw,13px);border-radius:50%;fill:none;stroke:#141612;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.forma-compare input {margin:0;opacity:0;appearance:none;cursor:ew-resize;touch-action:pan-y}
+.forma-compare input::-webkit-slider-thumb {appearance:none;width:1px;height:1px}
+.forma-compare input::-moz-range-thumb {width:1px;height:1px}
+.story .forma-note {font-size:15px;max-width:750px;color:var(--muted);margin:16px 0 0;letter-spacing:-.016em}
+.forma-study-heading,.forma-full,.forma-link,.forma-detail-links {display:flex;align-items:center}
+.forma-study-heading {justify-content:space-between;padding-top:38px;border-top:1px solid var(--line);margin-bottom:26px;gap:14px}
+.forma-study-heading .underlink {margin:0;font-size:15px;gap:9px;white-space:nowrap;letter-spacing:-.025em}
+.forma-study-heading .underlink:hover .arrow {transform:translate(2px,-2px)}
+.forma-full {gap:18px;font-size:15px}
+.forma-full>span {color:var(--muted)}
+.forma-link {padding:6px 0;min-height:38px;gap:7px;letter-spacing:-.025em;font-weight:550;line-height:1.2;text-align:left}
+.forma-link:hover {color:var(--accent)}
+.forma-devices {display:none}
+.forma-row {display:grid;grid-template-columns:24fr 76fr;gap:4%;align-items:center;
+  border-top:1px solid var(--line);padding-block:clamp(32px,3.8vw,60px)}
+.forma-row:last-child {padding-bottom:8px}
+.forma-comment {min-width:0}
+.forma-number {font-size:13px;font-weight:550;letter-spacing:.025em;font-variant-numeric:tabular-nums;color:var(--accent)}
+.forma-comment h3 {margin:12px 0 10px;font-size:clamp(23px,2vw,33px);font-weight:550;letter-spacing:-.055em;line-height:1.18}
+.forma-comment p {font-size:clamp(15px,1.18vw,17px);color:var(--copy);letter-spacing:-.018em;line-height:1.55}
+.forma-detail-links {flex-wrap:wrap;gap:0 20px;margin-top:12px;font-size:14px}
+.forma-extra button+button {display:none}
+.forma-pair {display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,1fr);align-items:center;gap:clamp(14px,1.65vw,26px)}
+.forma-pair figure {min-width:0;align-self:center}
+.forma-pair figure+figure {width:100%;max-width:calc(32vw * var(--ratio));justify-self:center}
+.forma-pair figcaption {color:var(--muted);font-size:13px;font-weight:500;letter-spacing:-.015em}
+.forma-pair .frame {outline:1px solid #8882;outline-offset:-1px}
+.viewer-scroll:not(.zoomed) #large.long-page {width:min(1440px,100%);max-height:none}
+.viewer-scroll:not(.zoomed) #large.narrow-page {width:min(440px,100%)}
+@media(min-width:701px) and (max-width:1000px){
+  .cards:not(.as-list) [href="#project/forma"] .card-image {
+    width:100%;min-height:0;align-self:center;
+    mask-image:linear-gradient(transparent,#000 13% 86%,transparent)
+  }
+  [data-project="forma"] .demo-lead {grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:20px 4%;padding:0}
+  [data-project="forma"] .case-head h1 {font-size:clamp(48px,7vw,68px)}
+  [data-project="forma"] .case-head p {font-size:15px}
+  [data-project="forma"] .demo-controls {gap:14px}
+  .forma-tabs button {padding:7px 12px;font-size:14px}
+  .forma-row {grid-template-columns:1fr;gap:22px}
+  .forma-comment {display:grid;grid-template-columns:28% 1fr;gap:0 5%}
+  .forma-number,.forma-comment h3 {grid-column:1}
+  .forma-comment h3 {margin:6px 0 0}
+  .forma-comment p {grid-column:2;grid-row:1/3}
+  .forma-detail-links {grid-column:2;margin-top:4px}
+  .forma-pair figure+figure {max-width:calc(44vw * var(--ratio))}
+}
+@media(max-width:700px){
+  .cards:not(.as-list) [href="#project/forma"] h3 {font-size:clamp(27px,7.8vw,39px);line-height:1.15}
+  [data-project="forma"] .demo-lead {grid-template-columns:minmax(0,1fr);padding:0;gap:20px}
+  [data-project="forma"] .case-head h1 {font-size:clamp(36px,10.6vw,67px);line-height:1.12}
+  [data-project="forma"] .case-head p {max-width:none}
+  [data-project="forma"] .demo-controls {gap:14px;align-items:center}
+  .forma-preview {border-radius:11px}
+  .forma-tabs,.forma-launch {width:100%}
+  .forma-tabs button,.forma-devices button {flex:1}
+  .forma-study-heading {padding-top:25px;margin-bottom:20px;flex-wrap:wrap}
+  .forma-study-heading .underlink {font-size:14px}
+  .forma-gallery .mockup-heading {flex-wrap:wrap;margin-bottom:12px}
+  .forma-full {gap:12px;font-size:14px}
+  .forma-row {grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 0}
+  .forma-row:first-of-type {border:0}
+  .forma-comment h3 {margin:6px 0 8px}
+  .forma-detail-links {margin-top:5px}
+  .forma-devices {display:flex;background:var(--paper);position:sticky;top:8px;z-index:2;box-shadow:0 4px 12px #1111}
+  .forma-pair {grid-template-columns:minmax(0,1fr)}
+  .forma-pair figure+figure {max-width:min(100%,390px)}
+  .forma-pair figcaption {display:none}
+  .forma-gallery[data-device="mobile"] .forma-pair figure:first-child,
+  .forma-gallery[data-device="desktop"] .forma-pair figure:last-child,
+  .forma-gallery[data-device="mobile"] .forma-extra button:first-child {display:none}
+  .forma-gallery[data-device="mobile"] .forma-extra button+button {display:flex}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .forma-preview:not([hidden]) {animation:arrive .4s var(--glide)}
+}

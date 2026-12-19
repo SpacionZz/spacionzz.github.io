@@ -8,8 +8,11 @@ let viewerFrames = [];
 let activeProject;
 let demoState;
 let pageTransition;
-const deckOrder = [2, 1, 3, 0, 4];
-const deckColors = ['#d28b19', '#d03d67', '#5a8476', '#576c92', '#467c78'];
+const deckStyle = {
+  forma: ['#65843a', '-7deg'], golden: ['#d28b19', '-3deg'], pulse: ['#d03d67', '4deg'],
+  investify: ['#5a8476', '-5deg'], mancars: ['#576c92', '2deg'], thailand: ['#467c78', '0deg']
+};
+const deckOrder = Object.keys(deckStyle).map(id => projects.find(project => project.id === id));
 const tr = (ru, en) => english ? en : ru;
 const loc = pair => pair[english ? 1 : 0];
 const num = n => String(n).padStart(2, '0');
@@ -31,33 +34,34 @@ const arrow = '<span class="arrow" aria-hidden="true">↗</span>';
 const marker = '<i class="accent-line" aria-hidden="true"></i>';
 
 function card(p, index) {
-  const featured = index === 0;
+  const featured = index === 0 || p.featured;
   return `<a class="project-card ${featured ? 'featured' : ''}" href="${route(p)}">
     <div class="card-image"><img src="${cover(p)}" alt="" loading="${featured ? 'eager' : 'lazy'}"></div>
-    <div class="card-info"><div class="card-meta"><span>${num(index + 1)} / 05</span><i></i>${loc(p.kind)}</div>
+    <div class="card-info"><div class="card-meta"><span>${num(index + 1)} / ${num(projects.length)}</span><i></i>${loc(p.kind)}</div>
     <div class="card-title"><h3>${loc(p.name)}</h3>${arrow}</div>
     <p>${loc(p.intro)}</p>${featured ? `<span class="case-link">${tr('Смотреть кейс','View case study')} <b aria-hidden="true">↗</b></span>` : ''}</div>
   </a>`;
 }
 
 function deck() {
-  return deckOrder.map(i => {
-    const p = projects[i];
+  return deckOrder.map(p => {
     return `<a class="print" href="${route(p)}" aria-label="${tr('Открыть проект','Open project')} ${loc(p.name)}">
       <img src="${cover(p)}" alt=""><span class="print-caption"><b>${loc(p.name)}</b><span>${loc(p.sector)}</span></span></a>`;
   }).join('');
 }
 
 function arrangeDeck() {
-  const places = ['front', 'middle', 'back', 'waiting', 'leaving'];
+  const places = ['front', 'middle', 'back'];
+  const count = deckOrder.length;
   document.querySelectorAll('.print').forEach((print, i) => {
-    const offset = (i - deckIndex + places.length) % places.length;
-    print.className = 'print ' + places[offset];
+    const offset = (i - deckIndex + count) % count;
+    print.className = 'print ' + (places[offset] || (offset === count - 1 ? 'leaving' : 'waiting'));
     print.inert = offset !== 0;
   });
-  $('.studio').style.setProperty('--print-ink', deckColors[deckIndex]);
-  $('.ink-rings').style.rotate = ['-3deg','4deg','-5deg','2deg','0deg'][deckIndex];
-  $('#deck-counter').textContent = num(deckIndex + 1) + ' / 05';
+  const [ink, rotation] = deckStyle[deckOrder[deckIndex].id];
+  $('.studio').style.setProperty('--print-ink', ink);
+  $('.ink-rings').style.rotate = rotation;
+  $('#deck-counter').textContent = num(deckIndex + 1) + ' / ' + num(count);
 }
 
 // Draw a family of offset rings, like overlapping lines on a printed record sleeve.
@@ -93,8 +97,8 @@ function home() {
     <p>${tr('UX/UI-дизайнер из Санкт-Петербурга. Проектирую сайты и мобильные приложения.','UX/UI designer based in Saint Petersburg. I design websites and mobile apps.')}</p>
     <a class="underlink" href="#work">${tr('Смотреть работы','Explore my work')} <span aria-hidden="true">↓</span></a>
     </div><div class="studio"><canvas class="ink-rings" aria-hidden="true"></canvas><div class="prints" id="prints">${deck()}</div>
-    <div class="deck-controls"><span class="deck-counter" id="deck-counter">01 / 05</span><button type="button" id="shuffle">${tr('Листать','Shuffle')} <span aria-hidden="true">↻</span></button></div></div></section>
-    <section class="work wrap" id="work"><div class="work-title"><div><h2>${tr('Избранные работы','Selected work')}<sup>05</sup></h2></div>
+    <div class="deck-controls"><span class="deck-counter" id="deck-counter"></span><button type="button" id="shuffle">${tr('Листать','Shuffle')} <span aria-hidden="true">↻</span></button></div></div></section>
+    <section class="work wrap" id="work"><div class="work-title"><div><h2>${tr('Избранные работы','Selected work')}<sup>${num(projects.length)}</sup></h2></div>
     <div class="layout-control" role="group" aria-label="${tr('Вид проектов','Project layout')}">
       <button data-layout="grid" type="button" aria-label="${tr('Сетка','Grid')}" title="${tr('Сетка','Grid')}"><i class="grid-icon"></i></button>
       <button data-layout="list" type="button" aria-label="${tr('Список','List')}" title="${tr('Список','List')}"><i class="list-icon"></i></button>
@@ -118,11 +122,11 @@ function home() {
     <section class="contact wrap" id="contact"><div class="section-label">${marker}${tr('Контакты','Contact')}</div><div><h2>${tr('Обсудим проект?','Have a project in mind?')}</h2><a class="email" href="mailto:arsenfinland@gmail.com">arsenfinland@gmail.com ${arrow}</a><a class="telegram" href="https://t.me/Spacion">Telegram ${arrow}</a></div></section>`;
 }
 
-function frameMarkup(p, index) {
+function frameMarkup(p, index, previewOnly = false) {
   const frame = p.frames[index];
   const title = frame[english ? 2 : 1];
   const { preview, full, width, height, fullWidth } = frameImage(p, frame);
-  const sources = fullWidth > width
+  const sources = !previewOnly && fullWidth > width
     ? `srcset="${preview} ${width}w, ${full} ${fullWidth}w" sizes="auto, (max-width: 700px) 92vw, 46vw"`
     : '';
   const button = `<button class="frame" type="button" data-frame="${index}" aria-label="${tr('Увеличить','Enlarge')} — ${title}">
@@ -145,6 +149,7 @@ function gallery(p) {
 function casePage(p) {
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   const shop = p.id === 'golden';
+  const forma = p.id === 'forma';
   return `<article class="case-page wrap" data-project="${p.id}">
     <a class="backlink" href="#work">← ${tr('Все работы','All work')}</a>
     <div class="case-lead ${shop ? 'shop-lead' : 'demo-lead'}">
@@ -155,15 +160,16 @@ function casePage(p) {
       </header>
       <section id="${shop ? 'shop' : 'demo'}" aria-label="${loc(p.name)}"></section>
     </div>
-    <section class="story"><h2>${tr('О проекте','About the project')}</h2><p>${loc(p.story)}</p></section>
+    <section class="story"><h2>${tr('О проекте','About the project')}</h2><div><p>${loc(p.story)}</p>${forma ? formaNote() : ''}</div></section>
+    ${forma ? formaStudyHeading() : ''}
     <div class="gallery-row studies" data-count="4">${[0,1,2,3].map(i => frameMarkup(p, i)).join('')}</div>
-    <section class="mockups">
+    ${forma ? formaGallery(p) : `<section class="mockups">
       <div class="mockup-heading">
         <h2>${tr('Макеты','Mockups')}</h2>
         ${p.id === 'thailand' ? '' : `<button type="button" class="underlink" id="open-screens" aria-haspopup="dialog">${tr('Экраны крупно','View screens')} ${arrow}</button>`}
       </div>
       <div class="gallery">${gallery(p)}</div>
-    </section>
+    </section>`}
     <a class="next-case" href="${route(next)}"><span>${tr('Следующий проект','Next project')}</span><b>${loc(next.name)} ↗</b></a></article>`;
 }
 
@@ -235,7 +241,7 @@ function navigate(origin) {
 }
 
 function projectPreview() {
-  return $('.travel-browser, .case-lead .phone, .car-stage .current img');
+  return $('.travel-browser, .case-lead .phone, .car-stage .current img, .forma-preview:not([hidden]) img');
 }
 
 function inView(element) {
@@ -336,7 +342,8 @@ function setZoom(zoomed, point) {
 
 function openGallery(index) {
   viewerFrames = activeProject.frames.map(frame => ({
-    ...frameImage(activeProject, frame), title: frame[english ? 2 : 1]
+    ...frameImage(activeProject, frame), title: frame[english ? 2 : 1],
+    longPage: activeProject.id === 'forma' && frame[0] >= 25
   }));
   showFrame(index);
 }
@@ -354,7 +361,9 @@ function openScreens() {
 function showFrame(index) {
   const count = viewerFrames.length;
   frameIndex = (index + count) % count;
-  const { title, full, preview, fullWidth, screen } = viewerFrames[frameIndex];
+  const { title, full, preview, fullWidth, screen, longPage, width } = viewerFrames[frameIndex];
+  large.classList.toggle('long-page', !!longPage);
+  large.classList.toggle('narrow-page', !!longPage && width < 600);
   large.classList.toggle('high-res', !!(fullWidth || screen));
   large.classList.toggle('device', !!screen);
   large.alt = title;

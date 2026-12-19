@@ -6,8 +6,39 @@ const frameSizes = {
   pulse: Array(4).fill([1800,1280,2880]),
   golden: [...Array(4).fill([1800,1078,2078]),[1643,1245,1643]],
   investify: Array(6).fill([1800,1280,2880]),
-  thailand: [[1800,1350],[1800,1350],[1800,1350],[1800,1350],[1434,4100],[1434,4100]]
+  thailand: [[1800,1350],[1800,1350],[1800,1350],[1800,1350],[1434,4100],[1434,4100]],
+  forma: [[735,927],[539,781],[789,628],[662,1425],[723,1315],[550,583],[805,1514],
+          [900,1125],[900,1125],[900,1125],[827,932],[708,685],[4930,7355]]
+    .flatMap(([desktop, mobile]) => [[1440,desktop,2160,'png'],[520,mobile,780,'png']])
 };
+
+// Desktop and mobile screenshots share a section title and design rationale.
+const formaScreens = [
+  ['Первый экран','First impression',
+    'Тем, кто выбирает уход, я предложил начать с расчёта. Для тех, кто уже определился, оставил запись в шапке. На телефоне основную кнопку перенёс под машину.',
+    'The main action leads to an estimate. Returning visitors can jump straight to booking from the header. On phones, I placed the main button just below the car.'],
+  ['Услуги и цены','Services and pricing',
+    'На карточке видна начальная цена. Нажатие на плюс открывает этапы и срок работ. Все цены для трёх классов авто можно сравнить в одной таблице.',
+    'Each card shows a starting price. The plus button reveals the steps and duration. One price list compares all three vehicle classes.'],
+  ['До и после','Before and after',
+    'Я совместил кадры по контуру фары. Когда двигаешь разделитель, видно, как меняются блики на лаке. Сравнением можно управлять и с клавиатуры.',
+    'I lined up the shots along the headlight so the changing reflections stand out. The divider works with a pointer, touch or the keyboard.'],
+  ['Примеры работ','Project gallery',
+    'В карточке Porsche можно посмотреть, какие части кузова защитили плёнкой. Кнопка переносит весь набор услуг и класс авто в калькулятор.',
+    'The Porsche project shows which panels received protective film. One button sends the selected services and vehicle class to the calculator.'],
+  ['Калькулятор','Estimate',
+    'Класс автомобиля выбирают один, а услуг может быть несколько. Поэтому для класса я использовал силуэты с рамкой, для услуг — галочки. Сумма обновляется сразу.',
+    'Only one vehicle class can be selected, but visitors can combine services. I used outlined silhouettes for the class and checkboxes for services. The estimate updates instantly.'],
+  ['Отзывы','Customer reviews',
+    'Рядом с именем указана модель машины. На широком экране помещаются три отзыва, на телефоне один. Автопрокрутку я не использовал, чтобы не прерывать чтение.',
+    'Each review includes the vehicle model. Three reviews fit on desktop, one on mobile. The carousel stays still until the reader chooses to move on.'],
+  ['Запись и контакты','Booking and contacts',
+    'Из калькулятора в форму попадают услуги и предварительная сумма. Если открыть запись сразу, можно выбрать осмотр. После проверки поля доступны для редактирования.',
+    'The form carries over the selected services and price estimate. Visitors who skip the calculator can request an inspection. The details remain editable after validation.'],
+  ['Состав услуги','Service details'], ['Прайс-лист','Price list'],
+  ['Проект Porsche 911','Porsche 911 project'], ['Запись с расчётом','Booking with an estimate'],
+  ['Проверка заявки','Request summary'], ['Вся страница','Full page']
+];
 
 // The first four frames are the UX/UI study. Rows group the mockups that follow.
 const projects = [
@@ -79,5 +110,25 @@ const projects = [
       ['ui','Визуальная система','Visual system','Крупные названия и даты задают ритм длинной странице.','Oversized names and dates anchor a long scroll.'],
       ['detail','Адаптивные макеты','Responsive layouts','На узком экране карта и описание выстраиваются в одну колонку.','The map and description stack vertically on narrow screens.'],
       [3,'Путеводитель на телефоне','Mobile guide'],[2,'Расписание походов на планшете','Hiking schedule on a tablet'],[1,'Карта маршрута','Route map'],[4,'Путеводитель на ноутбуке','Desktop guide'],[5,'Страница целиком','Full landing page'],[6,'Вариант первого экрана','Alternative opening layout']]
+  },
+  {
+    id: 'forma', featured: true, name: ['FORMA Detailing', 'FORMA Detailing'],
+    kind: ['Веб-дизайн', 'Web design'], sector: ['Детейлинг', 'Car detailing'],
+    intro: ['Лендинг студии детейлинга со сравнением до и после, калькулятором и записью.',
+      'A responsive detailing studio website with a before-and-after slider, live estimates and a booking form.'],
+    demo: ['Концепт сайта для студии детейлинга в Петербурге. Переключись на «До и после» и проведи по фото, чтобы увидеть результат полировки.',
+      'A website concept for a detailing studio in Saint Petersburg. Preview the two layouts or try the before-and-after slider.'],
+    story: ['Я хотел, чтобы владелец машины мог оценить стоимость ухода ещё до звонка в студию. Для этого связал примеры работ с калькулятором. Например, можно взять набор услуг для Porsche 911 и поменять купе на кроссовер. Сумма изменится с 89 000 до 104 000 ₽, а выбор сохранится в форме записи.',
+      'I wanted drivers to be able to estimate the cost of detailing before calling the studio. I connected the project gallery to the calculator. For example, visitors can take the Porsche 911 treatment and switch from a coupé to a crossover. The estimate changes from ₽89,000 to ₽104,000, and the form keeps their selection.'],
+    frames: [
+      ['brief','Задача и контекст','Project brief','Что важно узнать о студии на первом экране.','What drivers need to know at first glance.'],
+      ['flow','От примера к записи','From project to booking','Как рассчитать цену такого же ухода для своего автомобиля.','Reusing a treatment and updating its price for a different car.'],
+      ['ui','Цвет и компоненты','Colour and components','Как выделить действия на фоне тёмных фотографий.','Making actions stand out against dark photography.'],
+      ['detail','Услуги на двух экранах','Services across devices','Как сохранить цены и названия в компактной сетке.','Keeping names and prices legible in a smaller grid.'],
+      ...formaScreens.flatMap(([ru,en],i) => [
+        [i*2+1,ru + ' · ПК',en + ' · Desktop'],
+        [i*2+2,ru + ' · Телефон',en + ' · Mobile']
+      ])
+    ]
   }
 ];
